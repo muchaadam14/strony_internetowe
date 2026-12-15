@@ -1,0 +1,75 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  margin: 40px;
+}
+
+table { margin: 20px auto; border-collapse: collapse; }
+th, td { border: 1px solid #333; padding: 8px 16px; }
+
+th { background-color: #e53256; color: white; }
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.Zwykła td { background-color: #9b9b9b;}
+.Rzadka td { background-color: #337081;}
+.Epicka td { background-color: #a8a850;}
+
+/* Definicja animacji przesuwającego się tła */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Styl dla komórek td z klasą Legendarna lub Mityczna */
+.Legendarna td,
+.Mityczna td {
+  font-weight: bold;
+  background: linear-gradient(
+    90deg,
+    #d4af37,
+    #fff3a1,
+    #ffcc00,
+    #d4af37,
+    #fff3a1
+  );
+  background-size: 300% 100%;
+  animation: goldShimmer 4s ease infinite;
+  color: #333; /* Ciemny kolor tekstu dla lepszej czytelności na złotym tle */
+}
+
+/* Delikatne różnice (np. odcień lub prędkość) dla Mitycznej, aby wyróżnić ją od Legendarnej */
+.Mityczna td {
+  background: linear-gradient(
+    90deg,
+    #ff8c00,
+    #ffd700,
+    #ffdf73,
+    #ffaa00,
+    #ff8c00
+  );
+  background-size: 300% 100%;
+  animation: goldShimmer 3s ease infinite;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+}
+
+/* Efekt powiększenia wiersza po najechaniu kursorem */
+tr:has(.Legendarna td):hover,
+tr:has(.Mityczna td):hover {
+  transform: scale(1.02);
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  position: relative;
+}
